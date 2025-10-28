@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "OpenAge Explorer",
-  description: "Interactive learning tool for k-ID's Age Verification",
+  description: "Interactive learning tool for OpenAge Age Verification",
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',

@@ -5,7 +5,7 @@ export const BUTTON_COLORS = {
 } as const
 
 export const API_CONFIG = {
-  defaultHost: 'game-api.test.k-id.com',
+  defaultHost: 'prod.ageapi.org',
   endpoints: {
     ageVerification: '/api/v1/age-verification/perform-access-age-verification',
   },

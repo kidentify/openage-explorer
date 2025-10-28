@@ -83,12 +83,12 @@ export default function AgeVerificationFlow({ onIframeUrlUpdate, apiKeyStatus, o
     }
   }, [])
 
-  // Listen for iframe messages from k-id.com domain, console errors, and webhook events
+  // Listen for iframe messages from ageapi.org domain, console errors, and webhook events
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      // Check if the message is from a k-id.com domain
+      // Check if the message is from a ageapi.org domain
       const hostname = new URL(event.origin).hostname;
-      if (hostname === 'k-id.com' || hostname.endsWith('.k-id.com')) {
+      if (hostname === 'ageapi.org' || hostname.endsWith('.ageapi.org')) {
         addEvent('js-message', RequestType.INFO, event.data)
       }
     }
@@ -457,14 +457,14 @@ export default function AgeVerificationFlow({ onIframeUrlUpdate, apiKeyStatus, o
               </p>
               <div className="mt-2 text-xs text-green-600">
                 <p>
-                  Configure this webhook URL in your k-ID product settings via the{' '}
+                  Configure this webhook URL in your OpenAge product settings via the{' '}
                   <a
                     href="https://portal.k-id.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-green-700 hover:text-green-900 underline"
                   >
-                    k-ID Compliance Studio
+                    Compliance Studio
                   </a>
                   .
                 </p>
