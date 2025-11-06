@@ -41,22 +41,16 @@ Replace `your_actual_api_key_here` with your real API key. The `NEXT_PUBLIC_OPEN
 
 ## Running the Application
 
-### Option 1: Local Development Only
 ```bash
 npm run dev
 ```
-- Server runs on `http://localhost:3100`
-- Webhook URL: `http://localhost:3100/api/webhook`
 
-### Option 2: Local + External Access (Recommended)
-```bash
-npm run dev:remote
-```
+This command automatically starts both the Next.js development server and ngrok tunnel:
 - Server runs on `http://localhost:3100`
 - Ngrok tunnel creates external HTTPS URL
 - Webhook URL: `https://[random].ngrok-free.app/api/webhook`
 
-**Note**: The ngrok URL will change each time you restart the remote development server unless you have an ngrok account and auth token.
+**Note**: The ngrok URL will change each time you restart the development server unless you have an ngrok account and auth token.
 
 ## 🌐 Webhook Receiver
 
@@ -69,45 +63,18 @@ The application automatically detects and displays the external URL when ngrok i
 - **🌐 External URL**: `https://[random].ngrok-free.app/api/webhook` (when ngrok is active)
 - **🏠 Local URL**: `http://localhost:3100/api/webhook` (fallback when ngrok is not running)
 
-### Supported HTTP Methods
+### Configuring Webhooks in Compliance Studio
 
-The webhook receiver accepts all HTTP methods:
-- `GET` - Query parameters and headers
-- `POST` - JSON body and headers
-- `PUT` - JSON body and headers
-- `DELETE` - Headers and optional body
-- `PATCH` - JSON body and headers
+To receive webhook events from OpenAge, configure the ngrok webhook URL in the Compliance Studio:
 
-### Testing Examples
+1. Start the development server with `npm run dev`
+2. Copy the ngrok webhook URL displayed in the application (e.g., `https://[random].ngrok-free.app/api/webhook`)
+3. Navigate to Compliance Studio → Developer Settings
+4. Paste the ngrok webhook URL in the webhook configuration field
+5. Save the configuration
 
-#### Test with curl (External - Recommended)
-```bash
-curl -X POST https://[your-ngrok-url].ngrok-free.app/api/webhook \
-  -H "Content-Type: application/json" \
-  -d '{"test": "data", "message": "Hello from external!"}'
-```
+**Important**: The ngrok URL will change each time you restart the development server unless you have an ngrok account with an auth token configured. For a stable URL, consider using ngrok's static domain feature or an ngrok account with a reserved domain.
 
-#### Test with curl (Local)
-```bash
-curl -X POST http://localhost:3100/api/webhook \
-  -H "Content-Type: application/json" \
-  -d '{"test": "data", "message": "Hello from local!"}'
-```
-
-#### Test with different methods
-```bash
-# GET request
-curl -X GET "https://[your-ngrok-url].ngrok-free.app/api/webhook?param1=value1&param2=value2"
-
-# PUT request
-curl -X PUT https://[your-ngrok-url].ngrok-free.app/api/webhook \
-  -H "Content-Type: application/json" \
-  -d '{"update": "data"}'
-
-# DELETE request
-curl -X DELETE https://[your-ngrok-url].ngrok-free.app/api/webhook \
-  -H "Authorization: Bearer token123"
-```
 
 ## 📊 Real-time Monitoring
 
@@ -141,17 +108,13 @@ curl -X DELETE https://[your-ngrok-url].ngrok-free.app/api/webhook \
 
 ## 🛠️ Development
 
-### API Endpoints
-- `GET /api/webhook` - Webhook receiver (all methods)
-- `GET /api/webhook/events` - Server-Sent Events stream
-- `GET /api/ngrok` - Ngrok tunnel information
 
 ### Environment Variables
 - `OPENAGE_API_KEY` - API key (required for age verification)
 - `NEXT_PUBLIC_OPENAGE_API_HOSTNAME` - API hostname (defaults to prod.ageapi.org). HTTPS is always used
 
 ### Scripts
-- `npm run dev` - Start development server with ngrok tunnel
+- `npm run dev` - Start development server with ngrok tunnel (automatically runs both Next.js and ngrok)
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint

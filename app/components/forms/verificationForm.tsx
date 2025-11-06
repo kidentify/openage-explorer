@@ -133,6 +133,20 @@ export default function VerificationForm(props: VerificationFormProps) {
           />
         </div>
       )}
+      <div className="mb-2">
+        <label htmlFor={FormEntryKey.FAE_MIN_AGE} className="block text-sm font-medium text-gray-700 mb-2">
+          Face Scan Minimum Age (optional)
+        </label>
+        <input
+          type="number"
+          id={FormEntryKey.FAE_MIN_AGE}
+          name={FormEntryKey.FAE_MIN_AGE}
+          min="0"
+          max="120"
+          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+          placeholder="Enter minimum age (e.g. 16)"
+        />
+      </div>
     </div>
   )
 }

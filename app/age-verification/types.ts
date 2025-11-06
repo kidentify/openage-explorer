@@ -41,6 +41,7 @@ export enum FormEntryKey {
   AGE_TYPE = 'ageType',
   JURISDICTION = 'jurisdiction',
   LOCALE = 'locale',
+  FAE_MIN_AGE = 'faeMinAge',
 }
 
 export type RequestBodyCriteria = {
@@ -52,6 +53,11 @@ export type RequestBody = {
   jurisdiction?: string
   locale?: string
   criteria?: RequestBodyCriteria
+  options?: {
+    facialAgeEstimation?: {
+      minAge?: number
+    }
+  }
 }
 
 export type AddEventMethod = (event: string, type: RequestType, details?: any) => void

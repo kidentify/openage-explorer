@@ -8,6 +8,7 @@ function getRequestBody(formData: FormData): RequestBody {
   const locale = formData.get(FormEntryKey.LOCALE) as string
   const ageType = formData.get(FormEntryKey.AGE_TYPE) as AgeType
   const ageCriteria = formData.get(FormEntryKey.AGE_CRITERIA) as string
+  const faeMinAge = formData.get(FormEntryKey.FAE_MIN_AGE) as string
 
   const criteria = ageType ? (ageType === AgeType.AGE ? { age: parseInt(ageCriteria) } : { ageCategory: ageCriteria }) : null
 
@@ -23,6 +24,17 @@ function getRequestBody(formData: FormData): RequestBody {
 
   if (criteria) {
     body.criteria = criteria
+  }
+
+  if (faeMinAge) {
+    const minAge = parseInt(faeMinAge)
+    if (!isNaN(minAge)) {
+      body.options = {
+        facialAgeEstimation: {
+          minAge: minAge
+        }
+      }
+    }
   }
 
   return body
