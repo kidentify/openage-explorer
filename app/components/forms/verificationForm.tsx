@@ -134,9 +134,26 @@ export default function VerificationForm(props: VerificationFormProps) {
         </div>
       )}
       <div className="mb-2">
-        <label htmlFor={FormEntryKey.FAE_MIN_AGE} className="block text-sm font-medium text-gray-700 mb-2">
-          Face Scan Minimum Age (optional)
-        </label>
+        <div className="flex items-center gap-2 mb-2">
+          <label htmlFor={FormEntryKey.FAE_MIN_AGE} className="block text-sm font-medium text-gray-700">
+            Face Scan Minimum Age (optional)
+          </label>
+          <div className="relative group">
+            <button
+              type="button"
+              className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-600 hover:text-gray-700 text-xs font-semibold transition-colors"
+              aria-label="Face Scan Minimum Age tooltip"
+            >
+              ?
+            </button>
+            <div className="absolute left-0 bottom-full mb-2 w-80 p-3 bg-gray-900 text-white text-xs rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
+              <p className="mb-0">
+                When using face scan, this should typically be set higher than criteria.age to account for the inherent variance in age estimation technology. For example, if your requirement is 18, setting minAge to 21-25 provides a confidence buffer that reduces false positives.
+              </p>
+              <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
+            </div>
+          </div>
+        </div>
         <input
           type="number"
           id={FormEntryKey.FAE_MIN_AGE}
