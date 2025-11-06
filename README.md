@@ -2,6 +2,8 @@
 
 An interactive learning tool for OpenAge Age Verification, built with Next.js. This tool demonstrates the OpenAge age verification flow and includes a webhook receiver for testing and development.
 
+![OpenAge Explorer Screenshot](./screenshot.png)
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -69,9 +71,10 @@ To receive webhook events from OpenAge, configure the ngrok webhook URL in the C
 
 1. Start the development server with `npm run dev`
 2. Copy the ngrok webhook URL displayed in the application (e.g., `https://[random].ngrok-free.app/api/webhook`)
-3. Navigate to Compliance Studio → Developer Settings
+3. Navigate to Compliance Studio → Your Product → Developer Settings
 4. Paste the ngrok webhook URL in the webhook configuration field
-5. Save the configuration
+5. Enable Verification.Result event type
+6. Save the configuration
 
 **Important**: The ngrok URL will change each time you restart the development server unless you have an ngrok account with an auth token configured. For a stable URL, consider using ngrok's static domain feature or an ngrok account with a reserved domain.
 
